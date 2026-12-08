@@ -206,3 +206,72 @@ print(f"\n✅ Best Model saved as 'heart_model.pkl'")
 print("\n" + "=" * 55)
 print("✅ DONE! Model trained and evaluated.")
 print("=" * 55)
+
+## Model.py
+import streamlit as st
+import pandas as pd
+import joblib
+
+# Set page config
+st.set_page_config(page_title="Heart Disease Predictor", page_icon="🫀", layout="centered")
+
+# Load the trained model
+@st.cache_resource
+def load_model():
+    return joblib.load('heart_model.pkl')
+
+model = load_model()
+
+# App Title and Description
+st.title("🫀 Heart Disease Risk Predictor")
+st.markdown("""
+This app predicts the likelihood of **Heart Disease** based on your medical data. 
+Please enter your details below and click **Predict**.
+*Disclaimer: This is for educational purposes only.*
+""")
+
+st.divider()
+
+# Create two columns for better layout
+col1, col2 = st.columns(2)
+
+with col1:
+    age = st.number_input("Age (years)", min_value=1, max_value=120, value=50)
+    sex = st.selectbox("Sex", options=[1, 0], format_func=lambda x: "Male" if x == 1 else "Female")
+    cp = st.selectbox("Chest Pain Type (cp)", options=[0, 1, 2, 3])
+    trestbps = st.number_input("Resting Blood Pressure (mm Hg)", min_value=80, max_value=200, value=120)
+    chol = st.number_input("Cholesterol (mg/dl)", min_value=100, max_value=600, value=200)
+    fbs = st.selectbox("Fasting Blood Sugar > 120 mg/dl (fbs)", options=[1, 0], format_func=lambda x: "Yes" if x == 1 else "No")
+    restecg = st.selectbox("Resting ECG (restecg)", options=[0, 1, 2])
+
+with col2:
+    thalach = st.number_input("Max Heart Rate Achieved (thalach)", min_value=60, max_value=220, value=150)
+    exang = st.selectbox("Exercise Induced Angina (exang)", options=[1, 0], format_func=lambda x: "Yes" if x == 1 else "No")
+    oldpeak = st.number_input("ST Depression (oldpeak)", min_value=0.0, max_value=7.0, value=1.0, step=0.1)
+    slope = st.selectbox("Slope of Peak Exercise ST Segment", options=[0, 1, 2])
+    ca = st.selectbox("Number of Major Vessels (ca)", options=[0, 1, 2, 3, 4])
+    thal = st.selectbox("Thalassemia (thal)", options=[0, 1, 2, 3])
+
+st.divider()
+
+# Prediction Logic
+if st.button("🔍 Predict Heart Disease Risk", use_container_width=True, type="primary"):
+    
+    # Create a dataframe from user inputs
+    input_data = pd.DataFrame({
+        'age': [age], 'sex': [sex], 'cp': [cp], 'trestbps': [trestbps],
+        'chol': [chol], 'fbs': [fbs], 'restecg': [restecg], 'thalach': [thalach],
+        'exang': [exang], 'oldpeak': [oldpeak], 'slope': [slope], 'ca': [ca], 'thal': [thal]
+    })
+    
+    # Make prediction
+    prediction = model.predict(input_data)
+    prediction_proba = model.predict_proba(input_data)
+    
+    # Display results
+    if prediction[0] == 1:
+        st.error(f"⚠️ **High Risk of Heart Disease**")
+        st.write(f"The model predicts a **{prediction_proba[0][1]*100:.2f}%** probability of Heart Disease.")
+    else:
+        st.success(f"✅ **Low Risk of Heart Disease**")
+        st.write(f"The model predicts a **{prediction_proba[0][0]*100:.2f}%** probability of being Healthy.")
