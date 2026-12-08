@@ -36,6 +36,5 @@ The **Random Forest** model performed the best with an overall accuracy of **83.
 
 ## 🛠️ How to Run
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/heart-disease-prediction.git
+## 🚀 Live Demo
+Try out the live web app here: [Heart Disease Predictor] https://heart-disease-prediction-dy6dcetvt5gzjsprqp2wqc.streamlit.app/
