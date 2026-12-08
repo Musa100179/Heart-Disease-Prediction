@@ -38,8 +38,8 @@ The **Random Forest** model performed the best with an overall accuracy of **83.
 
 ## 🚀 Live Demo
 Try out the live web app here: [Heart Disease Predictor] https://heart-disease-prediction-dy6dcetvt5gzjsprqp2wqc.streamlit.app/
-/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
-\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 # 🫀 Heart Disease Prediction using Machine Learning
 
 Welcome to the Heart Disease Prediction project! This repository contains a complete end-to-end Machine Learning pipeline. It trains a model to predict heart disease risk and includes a fully functional web application built with **Streamlit**.
