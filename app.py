@@ -2,15 +2,16 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import joblib
+from pathlib import Path
 
 # Set page config
 st.set_page_config(page_title="Heart Disease Predictor", page_icon="🫀", layout="centered")
 
-# Load the trained model
+# Load the trained model safely from the same folder as app.py
 @st.cache_resource
 def load_model():
-    # Make sure 'heart_model.pkl' is in the same folder as app.py
-    return joblib.load('heart_model.pkl')
+    model_path = Path(__file__).parent / "heart_model.pkl"
+    return joblib.load(model_path)
 
 model = load_model()
 
